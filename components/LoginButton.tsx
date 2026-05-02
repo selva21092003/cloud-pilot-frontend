@@ -1,12 +1,12 @@
 "use client";
 
 import { useSession, signIn, signOut } from "next-auth/react";
+import { Button } from "./ui/button";
 
 export default function LoginButton() {
   const { data: session } = useSession();
 
   const handleLogout = async () => {
-    // 1. Logout from NextAuth
     await signOut({ redirect: false });
 
     // 2. Logout from Keycloak
@@ -15,7 +15,7 @@ export default function LoginButton() {
   };
 
   if (!session) {
-    return <button onClick={() => signIn("keycloak")}>Login</button>;
+    return <Button size="default" onClick={() => signIn("keycloak")}>Get Started</Button>;
   }
 
   return (
