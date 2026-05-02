@@ -1,11 +1,7 @@
-"use client";
-import LoginButton from "@/components/LoginButton";
-import { SessionProvider, signIn, signOut, useSession } from "next-auth/react";
+import LandingPage from "@/components/landingPage";
 
 export default function Home() {
- return(
-  <SessionProvider>
-    <LoginButton/>
-  </SessionProvider>
- )
+  return (
+    <LandingPage />
+  )
 }
